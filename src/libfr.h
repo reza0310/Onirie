@@ -30,6 +30,7 @@
 #definir signe signed
 #definir nnsigne unsigned
 #definir taille_t size_t
+#definir tailles_t ssize_t
 
 // Contrôle de flux
 // continue est transparent
@@ -46,10 +47,15 @@
 #definir retourne return
 #definir vaa goto
 
+// Fonctions
+#definir imprf printf
+
 // Autre
 // struct, enum et union sont transparents
 #definir NUL NULL
 #definir taillede sizeof
 #definir deftype typedef
+#definir faux false
+#definir vrai true
 
 #finsi // LIBFR_H

@@ -10,3 +10,6 @@ Pour commencer: définir les plaques tectoniques. Pour cela il me faut une confi
 <br>
 Bref, je vous l'accorde, mes processus créatifs sont... disons libres... mais pour autant, croyez-le ou non, mes projets avancent et aboutissent. Lentement, certes, mais ils aboutissent.<br>
 Bienvenue dans mon délire, bienvenue, dans le délire d'un fou.
+
+## Installation
+Pour installer Raylib : https://github.com/raysan5/raylib/wiki/Working-on-GNU-Linux#build-raylib-using-make

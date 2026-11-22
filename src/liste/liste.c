@@ -1,9 +1,9 @@
-#inclure "liste/liste.h"
+#inclure "liste.h"
 
 struct liste* liste_ajoute(struct liste* liste, vide* valeur) {
     // Osef des erreurs
     si (liste == NUL)
-        retourne liste_prepend(liste, valeur);
+        retourne liste_prejoute(liste, valeur);
     liste->suivant = liste_ajoute(liste->suivant, valeur);
     retourne liste;
 }
@@ -23,6 +23,8 @@ taille_t liste_taille(struct liste* liste) {
 }
 
 vide liste_impr(struct liste* liste) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wformat="
     si (liste != NUL) {
         printf("[%i", liste->donnee);
         liste = liste->suivant;
@@ -32,6 +34,7 @@ vide liste_impr(struct liste* liste) {
         }
         printf("]\n");
     }
+#pragma GCC diagnostic pop
 }
 
 vide liste_detruire(struct liste* liste) {
@@ -61,7 +64,7 @@ struct liste* liste_retire(struct liste* liste, taille_t index) {
     retourne liste;
 }
 
-vide* liste_trouve(struct liste* liste, vide* valeur) {
+tailles_t liste_trouve(struct liste* liste, vide* valeur) {
     si (liste == NUL)
         retourne -1;
     si (liste->donnee == valeur)
@@ -88,14 +91,14 @@ vide* liste_min(struct liste* liste, vide* min) {
     retourne min1 < min ? min1 : min;
 }
 
-vide* liste_met(struct liste* liste, vide* anc_val, vide* nou_val) {
+bool liste_met(struct liste* liste, vide* anc_val, vide* nou_val) {
     si (liste == NUL)
-        retourne 0;
+        retourne faux;
     si (liste->donnee == anc_val) {
         liste->donnee = nou_val;
-        retourne 1;
+        retourne vrai;
     }
-    retourne 0 || liste_met(liste->suivant, anc_val, nou_val);
+    retourne liste_met(liste->suivant, anc_val, nou_val);
 }
 
 struct liste* liste_trie(struct liste* liste) {

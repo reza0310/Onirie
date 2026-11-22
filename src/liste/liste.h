@@ -1,9 +1,8 @@
-#inclure "libfr.h"
-
 #sindef LISTE_H
 #definir LISTE_H
 
-#inclure "libc.h"
+#inclure "../libfr.h"
+#inclure "../libc.h"
 
 struct liste
 {
@@ -55,7 +54,7 @@ struct liste* liste_retire(struct liste* liste, taille_t index);
  * Retourne l'index du premier noeud contenant `valeur`.
  * Retourne `-1` si on ne trouve pas.
  */
-vide* liste_trouve(struct liste* liste, vide* valeur);
+tailles_t liste_trouve(struct liste* liste, vide* valeur);
 
 /*
  * Concatène la liste `liste2` à la fin de `liste`.
@@ -71,7 +70,7 @@ vide* liste_min(struct liste* liste, vide* min);
 /*
  * Change toutes les valeurs anc_val de la listee par nou_val.
  */
-vide* liste_met(struct liste* liste, vide* anc_val, vide* nou_val);
+bool liste_met(struct liste* liste, vide* anc_val, vide* nou_val);
 
 /*
  * Trie la liste en ordre croissant.
